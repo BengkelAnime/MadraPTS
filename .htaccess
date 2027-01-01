@@ -1,0 +1,28 @@
+Options +FollowSymLinks -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Blokir akses langsung ke file tersembunyi (kecuali .well-known)
+    RewriteRule (^|/)\.(?!well-known/) - [F,L]
+
+    # Blokir akses langsung ke direktori internal aplikasi
+    RewriteRule ^(app|database|vendor|frontend|storage/config|storage/backups|storage/templates)/ - [F,L]
+
+    # Teruskan header Authorization (Apache/FastCGI)
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Izinkan file statis (assets, uploads, favicon) diakses langsung
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Semua request API dan SPA diarahkan ke index.php
+    RewriteRule ^(.*)$ index.php [QSA,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
