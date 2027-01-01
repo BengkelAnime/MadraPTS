@@ -12,14 +12,13 @@
 
     <div class="card" style="width:100%;max-width:440px;margin:0;border-radius:18px;overflow:hidden;box-shadow:var(--shadow-lg);animation:modalPop 0.3s var(--ease);">
       <div style="padding:28px 28px 14px;background:var(--surface);border-bottom:1px solid var(--border);">
-        <div style="display:flex;align-items:center;gap:13px;">
+        <div style="display:flex;align-items:center;gap:14px;">
           <img
-            v-if="logoSrc"
-            :src="logoSrc"
-            alt="Logo"
-            style="width:50px;height:50px;object-fit:contain;border-radius:12px;border:1px solid var(--border);padding:4px;background:#ffffff;"
+            :src="appLogoSrc"
+            alt="Logo MadraPTS"
+            class="app-brand-logo"
+            style="width:56px;height:56px;"
           />
-          <div v-else class="brand-monogram brand-monogram-lg">{{ appMonogram }}</div>
           <div style="min-width:0;">
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
               <span style="font-size:12.5px;font-weight:700;color:var(--primary);letter-spacing:0.01em;">{{ appTitle }}</span>
@@ -117,10 +116,7 @@ const appMonogram = computed(() => {
   const words = appTitle.value.split(/\s+/).filter(Boolean);
   return (words.slice(0, 2).map((w) => w[0]).join('') || 'RD').toUpperCase();
 });
-const logoSrc = computed(() =>
-  branding.value?.logo ? assetUrl(branding.value.logo)
-    : (branding.value?.logo_kanan ? assetUrl(branding.value.logo_kanan) : '')
-);
+const appLogoSrc = computed(() => assetUrl('assets/logo-madrapts.png'));
 
 onMounted(() => {
   if (appState.defaultSemester) {

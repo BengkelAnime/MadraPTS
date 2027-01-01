@@ -13,9 +13,12 @@
     <div class="wizard-card">
       <div class="wizard-header">
         <div style="display:flex;align-items:center;gap:14px;">
-          <div class="brand-monogram brand-monogram-lg" style="background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.3);box-shadow:none;">
-            RD
-          </div>
+          <img
+            :src="assetUrl('assets/logo-madrapts.png')"
+            alt="Logo MadraPTS"
+            class="app-brand-logo"
+            style="width:50px;height:50px;border:1px solid rgba(255,255,255,0.28);"
+          />
           <div>
             <h2 style="margin:0;font-size:20px;">Instalasi Awal — Rapor Digital Tengah Semester Madrasah</h2>
             <div style="font-size:13px;opacity:0.9;">
@@ -258,7 +261,7 @@
 
 <script setup>
 import { ref, reactive, computed } from 'vue';
-import { appState, apiPost, notify, refreshMe, toggleTheme } from '../api';
+import { appState, apiPost, assetUrl, notify, refreshMe, toggleTheme } from '../api';
 
 const step = ref(1);
 const testingDb = ref(false);

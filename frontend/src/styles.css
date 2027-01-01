@@ -187,13 +187,18 @@ code {
   transition: background-color 0.25s var(--ease);
 }
 .sidebar-brand img {
-  width: 38px;
-  height: 38px;
-  object-fit: contain;
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
   border-radius: 10px;
-  background: #ffffff;
-  border: 1px solid var(--border);
-  padding: 2px;
+  flex-shrink: 0;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.16);
+}
+.app-brand-logo {
+  object-fit: cover;
+  border-radius: 13px;
+  flex-shrink: 0;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.18);
 }
 .brand-monogram {
   width: 38px;

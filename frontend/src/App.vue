@@ -20,8 +20,7 @@
     <!-- SIDEBAR MINIMALIS MADRAPTS -->
     <aside :class="['sidebar no-print', mobileMenu ? 'open' : '']">
       <div class="sidebar-brand">
-        <img v-if="logoSrc" :src="logoSrc" alt="Logo" />
-        <div v-else class="brand-monogram">{{ appMonogram }}</div>
+        <img :src="appLogoSrc" alt="MadraPTS" />
         <div style="min-width:0;">
           <div class="sidebar-brand-title" :title="appTitle">
             <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ appTitle }}</span>
@@ -396,10 +395,7 @@ const appMonogram = computed(() => {
 watch(appTitle, (t) => {
   if (typeof document !== 'undefined') document.title = t || 'Rapor Digital Tengah Semester Madrasah';
 }, { immediate: true });
-const logoSrc = computed(() =>
-  appState.lembaga?.logo ? assetUrl(appState.lembaga.logo)
-    : (appState.lembaga?.logo_kanan ? assetUrl(appState.lembaga.logo_kanan) : '')
-);
+const appLogoSrc = computed(() => assetUrl('assets/logo-madrapts.png'));
 const pageViewKey = computed(() =>
   `${page.value}-${appState.pageParams?.ajarId || ''}-${appState.pageParams?.targetId || ''}-${walasTab.value}`
 );

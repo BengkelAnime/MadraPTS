@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="favicon.svg" alt="MadraPTS Logo" width="76" height="76" />
+<img src="assets/logo-madrapts.png" alt="Logo Resmi MadraPTS" width="170" />
 
 # MadraPTS
 ### Rapor Digital Tengah Semester Madrasah (MI, MTs & MA)
